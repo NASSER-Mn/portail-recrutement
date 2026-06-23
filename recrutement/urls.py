@@ -1,0 +1,37 @@
+print("🔥 RECRUTEMENT URLS LOADED")
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('faq/', views.faq, name='faq'),
+    path('about/', views.about, name='about'),
+    path('contact/', views.contact, name='contact'),
+    path('register/', views.register, name='register'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('offres/', views.offres, name='offres'),
+    path('offres/<int:pk>/', views.offre_detail, name='offre_detail'),
+    path('offres/<int:pk>/postuler/', views.postuler, name='postuler'),
+    path('recruteur/offres/', views.mes_offres, name='mes_offres'),
+    path('recruteur/offres/ajouter/', views.offre_create, name='offre_create'),
+    path('recruteur/offres/<int:pk>/modifier/', views.offre_update, name='offre_update'),
+    path('recruteur/offres/<int:pk>/archiver/', views.offre_archiver, name='offre_archiver'),
+    path('recruteur/candidatures/', views.candidatures_recruteur, name='candidatures_recruteur'),
+    path('recruteur/candidatures/export-csv/', views.export_candidatures_csv, name='export_candidatures_csv'),
+    path('candidatures/', views.mes_candidatures, name='mes_candidatures'),
+    path('candidatures/<int:pk>/', views.candidature_detail, name='candidature_detail'),
+    path('notifications/', views.notifications_view, name='notifications'),
+    path('notifications/lues/', views.marquer_notifications_lues, name='marquer_notifications_lues'),
+    path('profil/', views.profil, name='profil'),
+    path('entretiens/', views.entretiens_view, name='entretiens'),
+    path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('admin-utilisateurs/', views.admin_utilisateurs, name='admin_utilisateurs'),
+    path('admin-recruteurs/', views.admin_recruteurs, name='admin_recruteurs'),
+    path('admin-candidats/', views.admin_candidats, name='admin_candidats'),
+    path('admin-statistiques/', views.admin_statistiques, name='admin_statistiques'),
+    path('evaluations/', views.evaluations_view, name='evaluations'),
+    path('recruteurs-attente/', views.admin_recruteurs_attente, name='admin_recruteurs_attente'),
+    path('recruteurs/valider/<int:pk>/', views.valider_recruteur, name='valider_recruteur'),
+    path('recruteurs/refuser/<int:pk>/', views.refuser_recruteur, name='refuser_recruteur'),
+    path('recruteur/offres/<int:pk>/supprimer/', views.offre_delete, name='offre_delete'),
+]

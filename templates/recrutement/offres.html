@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Offres{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <span class="eyebrow">Opportunités</span>
+    <h2 class="fw-bold mb-0">Offres disponibles</h2>
+  </div>
+</div>
+
+<form class="card app-card p-3 mb-4" method="get">
+  <div class="row g-2">
+    <div class="col-md-7"><input class="form-control" name="q" value="{{ q }}" placeholder="Rechercher par titre, compétence..."></div>
+    <div class="col-md-3"><select class="form-select" name="contrat"><option value="">Tous les contrats</option>{% for key,label in contrats %}<option value="{{ key }}" {% if contrat == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Filtrer</button></div>
+  </div>
+</form>
+
+<div class="row g-3">
+  {% for offre in offres %}
+    <div class="col-md-6 col-xl-4">{% include 'recrutement/partials/offre_card.html' %}</div>
+  {% empty %}
+    <div class="col-12"><div class="empty-state">Aucune offre trouvée.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Recruteur{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><h2 class="fw-bold">Espace recruteur</h2><a class="btn btn-primary" href="{% url 'offre_create' %}"><i class="bi bi-plus-lg"></i> Ajouter une offre</a></div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="stat-card"><i class="bi bi-briefcase"></i><span>Mes offres</span><strong>{{ offres_count }}</strong></div></div>
+  <div class="col-md-3"><div class="stat-card"><i class="bi bi-inbox"></i><span>Candidatures</span><strong>{{ candidatures_count }}</strong></div></div>
+  <div class="col-md-3"><div class="stat-card"><i class="bi bi-star"></i><span>Présélection</span><strong>{{ preselection_count }}</strong></div></div>
+  <div class="col-md-3"><div class="stat-card"><i class="bi bi-calendar-event"></i><span>Entretiens</span><strong>{{ entretiens_count }}</strong></div></div>
+</div>
+<div class="card app-card"><div class="card-body"><div class="d-flex justify-content-between"><h5 class="fw-bold">Dernières candidatures</h5><a href="{% url 'candidatures_recruteur' %}">Voir tout</a></div>{% include 'recrutement/partials/candidatures_table.html' with candidatures=recentes %}</div></div>
+{% endblock %}

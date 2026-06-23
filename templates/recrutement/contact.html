@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Contact - Hire Link{% endblock %}
+{% block content %}
+<div class="page-header mb-4">
+  <div>
+    <span class="eyebrow">Contact</span>
+    <h1 class="fw-bold mb-2">Besoin d'aide ?</h1>
+    <p class="text-muted mb-0">Page de contact simple pour compléter la partie publique du portail.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card app-card h-100">
+      <div class="card-body p-4">
+        <h4 class="fw-bold mb-3">Informations</h4>
+        <div class="contact-line"><i class="bi bi-envelope"></i> support@hirelink.local</div>
+        <div class="contact-line"><i class="bi bi-telephone"></i> +212 600 000 000</div>
+        <div class="contact-line"><i class="bi bi-geo-alt"></i> Maroc</div>
+        <hr>
+        <p class="text-muted mb-0">Les messages envoyés via ce formulaire sont transmis à l’équipe responsable afin d’assurer un suivi et une réponse appropriée aux demandes des utilisateurs.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card app-card h-100">
+      <div class="card-body p-4">
+        <h4 class="fw-bold mb-3">Formulaire de démonstration</h4>
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Nom</label><input class="form-control" placeholder="Votre nom"></div>
+            <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" placeholder="votre@email.com"></div>
+            <div class="col-12"><label class="form-label">Message</label><textarea class="form-control" rows="5" placeholder="Votre message"></textarea></div>
+            <div class="col-12"><button type="button" class="btn btn-primary">Envoyer</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

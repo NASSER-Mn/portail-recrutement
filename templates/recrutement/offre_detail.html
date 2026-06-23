@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}{{ offre.titre }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+
+  <!-- LEFT SIDE -->
+  <div class="col-lg-8">
+    <div class="card app-card">
+      <div class="card-body p-4">
+
+        <span class="badge contract-badge mb-3">
+          {{ offre.get_type_contrat_display }}
+        </span>
+
+        <h2 class="fw-bold">{{ offre.titre }}</h2>
+
+        <p class="text-muted">
+          <i class="bi bi-building me-1"></i>{{ offre.service }} ·
+          <i class="bi bi-geo-alt me-1"></i>{{ offre.localisation }} ·
+          Date limite {{ offre.date_limite|date:'d/m/Y' }}
+        </p>
+
+        <hr>
+
+        <h5 class="fw-bold">Description du poste</h5>
+        <p>{{ offre.description|linebreaks }}</p>
+
+        <h5 class="fw-bold mt-4">Compétences requises</h5>
+        <p>{{ offre.competences_requises|linebreaks }}</p>
+
+        <h5 class="fw-bold mt-4">Profil demandé</h5>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="info-box">
+              <span>Niveau demandé</span>
+              <strong>{{ offre.niveau_etude }}</strong>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="info-box">
+              <span>Expérience</span>
+              <strong>{{ offre.experience }}</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="col-lg-4">
+    <div class="card app-card sticky-card">
+      <div class="card-body p-4">
+
+        <h5 class="fw-bold">Action</h5>
+
+        {% if user.is_authenticated %}
+
+            {% if user.profil.role == "CANDIDAT" %}
+
+                <p class="text-muted small">
+                    Vous pouvez postuler à cette offre.
+                </p>
+
+                {% if deja_postule %}
+                    <div class="alert alert-success">
+                        Vous avez déjà postulé à cette offre.
+                    </div>
+
+                    <a class="btn btn-outline-primary w-100"
+                       href="{% url 'mes_candidatures' %}">
+                        Voir mes candidatures
+                    </a>
+
+                {% else %}
+                    <a class="btn btn-primary w-100"
+                       href="{% url 'postuler' offre.pk %}">
+                        Postuler maintenant
+                    </a>
+                {% endif %}
+
+            {% elif user.profil.role == "RECRUTEUR" %}
+
+                <div class="alert alert-warning">
+                    Les recruteurs ne peuvent pas postuler aux offres.
+                </div>
+
+            {% elif user.profil.role == "ADMIN" %}
+
+                <div class="alert alert-info">
+                    Vous êtes administrateur. Aucune action disponible.
+                </div>
+
+            {% endif %}
+
+        {% else %}
+
+            <p class="text-muted small">
+                Connectez-vous pour postuler à cette offre.
+            </p>
+
+            <a class="btn btn-primary w-100 mb-2"
+               href="{% url 'login' %}">
+                Connexion
+            </a>
+
+            <a class="btn btn-outline-primary w-100"
+               href="{% url 'register' %}">
+                Créer un compte
+            </a>
+
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

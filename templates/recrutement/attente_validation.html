@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}En attente de validation{% endblock %}
+
+{% block content %}
+
+<div class="container py-5 text-center">
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body py-5">
+
+            <h2 class="mb-3">
+                Compte en attente de validation
+            </h2>
+
+            <p class="text-muted mb-4">
+                Votre compte recruteur est actuellement en cours d’analyse par l’administrateur.
+            </p>
+
+            <p>
+                Vous recevrez une notification dès que votre compte sera activé.
+            </p>
+
+            <a href="/" class="btn btn-primary mt-3">
+               Retourner au tableau de bord
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

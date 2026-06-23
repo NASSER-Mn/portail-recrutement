@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Candidatures{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <span class="eyebrow">Recrutement</span>
+    <h2 class="fw-bold mb-0">Candidatures reçues</h2>
+  </div>
+  <a class="btn btn-outline-primary" href="{% url 'export_candidatures_csv' %}?q={{ q }}&offre={{ offre_id }}&statut={{ statut }}">
+    <i class="bi bi-download me-1"></i> Export CSV
+  </a>
+</div>
+
+<form class="card app-card p-3 mb-4" method="get">
+  <div class="row g-2">
+    <div class="col-md-4">
+      <input class="form-control" name="q" value="{{ q }}" placeholder="Rechercher candidat, email ou offre...">
+    </div>
+
+    <div class="col-md-3">
+      <select name="offre" class="form-select">
+        <option value="">Toutes les offres</option>
+        {% for offre in offres_recruteur %}
+          <option value="{{ offre.id }}" {% if offre_id == offre.id|stringformat:'s' %}selected{% endif %}>
+            {{ offre.titre }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <select name="statut" class="form-select">
+        <option value="">Tous les statuts</option>
+        {% for key,label in statuts %}
+          <option value="{{ key }}" {% if statut == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100">Filtrer</button>
+    </div>
+  </div>
+</form>
+
+<div class="card app-card">
+  <div class="card-body">
+    {% include 'recrutement/partials/candidatures_table.html' %}
+  </div>
+</div>
+{% endblock %}

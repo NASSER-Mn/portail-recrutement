@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}Mon profil - Hire Link{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold mb-1">
+          <i class="bi bi-person-circle text-primary me-2"></i>Mon profil
+        </h2>
+        <p class="text-muted mb-0">
+          Gérez vos informations personnelles et professionnelles.
+        </p>
+      </div>
+    </div>
+
+    <div class="card app-card mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between small mb-2">
+          <span class="fw-semibold">Complétude du profil</span>
+          <strong>{{ profil_completion }}%</strong>
+        </div>
+        <div class="progress slim-progress">
+          <div class="progress-bar" role="progressbar" style="width: {{ profil_completion }}%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm profile-card">
+      <div class="card-body p-4">
+
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="profile-avatar">
+            {% if user.profil.photo %}
+              <img src="{{ user.profil.photo.url }}" alt="Photo de profil">
+            {% else %}
+              <i class="bi bi-person-fill"></i>
+            {% endif %}
+          </div>
+
+          <div>
+            <h5 class="fw-bold mb-1">
+              {{ user.get_full_name|default:user.username }}
+            </h5>
+
+            {% if role == "ADMIN" %}
+              <span class="badge bg-danger">Administrateur</span>
+            {% elif role == "RECRUTEUR" %}
+              <span class="badge bg-primary">Recruteur / RH</span>
+            {% else %}
+              <span class="badge bg-success">Candidat</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <h5 class="fw-bold mb-3">
+            <i class="bi bi-info-circle me-2"></i>Informations générales
+          </h5>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Prénom</label>
+              {{ user_form.first_name }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Nom</label>
+              {{ user_form.last_name }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              {{ user_form.email }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Téléphone</label>
+              {{ profil_form.telephone }}
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">Photo de profil</label>
+              {{ profil_form.photo }}
+            </div>
+          </div>
+
+          {% if candidat_form %}
+            <h5 class="fw-bold mb-3">
+              <i class="bi bi-mortarboard me-2"></i>Profil candidat
+            </h5>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-12">
+                <label class="form-label">Adresse</label>
+                {{ candidat_form.adresse }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Niveau d'étude</label>
+                {{ candidat_form.niveau_etude }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Expérience</label>
+                {{ candidat_form.experience }}
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label">Compétences</label>
+                {{ candidat_form.competences }}
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label">LinkedIn</label>
+                {{ candidat_form.linkedin }}
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label">CV</label>
+                {{ candidat_form.cv }}
+
+                {% if candidat_form.instance.cv %}
+                  <div class="small mt-2">
+                    <strong>CV actuel :</strong>
+                    <a href="{{ candidat_form.instance.cv.url }}" target="_blank">
+                      Voir le CV
+                    </a>
+                  </div>
+                {% else %}
+                  <div class="small text-muted mt-2">
+                    Aucun CV ajouté pour le moment.
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label">Lettre de motivation</label>
+                {{ candidat_form.lettre_motivation }}
+
+                {% if candidat_form.instance.lettre_motivation %}
+                  <div class="small mt-2">
+                    <strong>Lettre actuelle :</strong>
+                    <a href="{{ candidat_form.instance.lettre_motivation.url }}" target="_blank">
+                      Voir la lettre
+                    </a>
+                  </div>
+                {% else %}
+                  <div class="small text-muted mt-2">
+                    Aucune lettre de motivation ajoutée pour le moment.
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if recruteur_form %}
+            <h5 class="fw-bold mb-3">
+              <i class="bi bi-briefcase me-2"></i>Profil recruteur
+            </h5>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label">Poste</label>
+                {{ recruteur_form.poste }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Service</label>
+                {{ recruteur_form.service }}
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-save me-1"></i>Enregistrer les modifications
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Accueil - Hire Link{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-5 mb-4 text-white">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge bg-warning text-dark mb-3">Portail de recrutement</span>
+      <h1 class="display-5 fw-bold">Centralisez vos offres, candidatures et entretiens.</h1>
+      <p class="lead text-white-75">
+        Une application Django professionnelle pour piloter tout le processus RH : publication des offres,
+        dépôt des candidatures, suivi des statuts, notifications et statistiques.
+      </p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-warning btn-lg fw-semibold" href="{% url 'offres' %}">Voir les offres</a>
+        {% if not user.is_authenticated %}
+          <a class="btn btn-outline-light btn-lg" href="{% url 'register' %}">Créer un compte</a>
+        {% else %}
+          <a class="btn btn-outline-light btn-lg" href="{% url 'dashboard' %}">Accéder au dashboard</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="glass-card p-4">
+        <div class="row text-center g-3">
+          <div class="col"><h2>{{ stats.offres }}</h2><p>Offres actives</p></div>
+          <div class="col"><h2>{{ stats.candidatures }}</h2><p>Candidatures</p></div>
+          <div class="col"><h2>{{ stats.recruteurs }}</h2><p>Recruteurs</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3 mb-5">
+  <div class="col-md-4">
+    <div class="feature-card h-100">
+      <i class="bi bi-kanban"></i>
+      <h5>Suivi clair</h5>
+      <p>Chaque candidature avance avec un statut et un historique traçable.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="feature-card h-100">
+      <i class="bi bi-bell"></i>
+      <h5>Notifications</h5>
+      <p>Les candidats sont informés après un dépôt, un changement de statut ou un entretien.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="feature-card h-100">
+      <i class="bi bi-bar-chart"></i>
+      <h5>Tableaux de bord</h5>
+      <p>Les recruteurs et administrateurs disposent d'indicateurs utiles pour piloter l’activité.</p>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <span class="eyebrow">Opportunités</span>
+    <h3 class="fw-bold mb-0">Dernières offres publiées</h3>
+  </div>
+  <a href="{% url 'offres' %}" class="btn btn-outline-primary">Tout voir</a>
+</div>
+<div class="row g-3">
+  {% for offre in offres %}
+    <div class="col-md-6 col-xl-4">
+      {% include 'recrutement/partials/offre_card.html' %}
+    </div>
+  {% empty %}
+    <div class="col-12"><div class="empty-state">Aucune offre publiée pour le moment.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

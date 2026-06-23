@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Statistiques générales - Hire Link{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">
+      <i class="bi bi-bar-chart-line me-2"></i>
+      Statistiques générales
+    </h2>
+    <p class="text-muted mb-0">
+      Vue globale des données principales de la plateforme.
+    </p>
+  </div>
+
+  <div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Utilisateurs</h6>
+          <h2 class="fw-bold mb-0">{{ stats.utilisateurs }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Administrateurs</h6>
+          <h2 class="fw-bold mb-0">{{ stats.admins }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Candidats</h6>
+          <h2 class="fw-bold mb-0">{{ stats.candidats }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Recruteurs</h6>
+          <h2 class="fw-bold mb-0">{{ stats.recruteurs }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Offres</h6>
+          <h2 class="fw-bold mb-0">{{ stats.offres }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Offres publiées</h6>
+          <h2 class="fw-bold mb-0">{{ stats.offres_publiees }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Candidatures</h6>
+          <h2 class="fw-bold mb-0">{{ stats.candidatures }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Entretiens</h6>
+          <h2 class="fw-bold mb-0">{{ stats.entretiens }}</h2>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-header fw-bold">
+      <i class="bi bi-folder-check me-2"></i>
+      Candidatures par statut
+    </div>
+
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Statut</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for item in candidatures_par_statut %}
+              <tr>
+                <td>{{ item.statut }}</td>
+                <td>{{ item.total }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="2" class="text-center text-muted py-4">
+                  Aucune statistique disponible.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm mt-4">
+    <div class="card-header fw-bold">
+      <i class="bi bi-briefcase me-2"></i>
+      Candidatures par offre
+    </div>
+
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Offre</th>
+              <th>Statut</th>
+              <th>Total candidatures</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for offre in candidatures_par_offre %}
+              <tr>
+                <td>{{ offre.titre }}</td>
+                <td>{{ offre.get_statut_display }}</td>
+                <td>{{ offre.total_candidatures }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="3" class="text-center text-muted py-4">
+                  Aucune offre disponible.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Postuler{% endblock %}
+{% block content %}
+<div class="card app-card"><div class="card-body p-4"><h2 class="fw-bold">Postuler : {{ offre.titre }}</h2><p class="text-muted">Le CV enregistré dans votre profil sera joint automatiquement. Ajoutez seulement votre message de motivation.</p><form method="post" enctype="multipart/form-data" class="row g-3">{% csrf_token %}{% for field in form %}<div class="col-12"><label class="form-label">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}<div class="col-12"><button class="btn btn-primary">Envoyer ma candidature</button></div></form></div></div>
+{% endblock %}

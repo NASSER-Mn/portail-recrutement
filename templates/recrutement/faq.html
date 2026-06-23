@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}FAQ - Hire Link{% endblock %}
+{% block content %}
+<div class="page-header mb-4">
+  <div>
+    <span class="eyebrow">Centre d'aide</span>
+    <h1 class="fw-bold mb-2">Questions fréquentes</h1>
+    <p class="text-muted mb-0">Une page simple pour guider les candidats et les recruteurs dans l’utilisation du portail.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card app-card h-100">
+      <div class="card-body p-4">
+        <h4 class="fw-bold mb-3"><i class="bi bi-person-check me-2"></i>Espace candidat</h4>
+        <div class="accordion faq-accordion" id="faqCandidat">
+          {% for question, reponse in questions_candidat %}
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="candHeading{{ forloop.counter }}">
+                <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#cand{{ forloop.counter }}">
+                  {{ question }}
+                </button>
+              </h2>
+              <div id="cand{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqCandidat">
+                <div class="accordion-body text-muted">{{ reponse }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card app-card h-100">
+      <div class="card-body p-4">
+        <h4 class="fw-bold mb-3"><i class="bi bi-briefcase me-2"></i>Espace recruteur</h4>
+        <div class="accordion faq-accordion" id="faqRecruteur">
+          {% for question, reponse in questions_recruteur %}
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="recHeading{{ forloop.counter }}">
+                <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#rec{{ forloop.counter }}">
+                  {{ question }}
+                </button>
+              </h2>
+              <div id="rec{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqRecruteur">
+                <div class="accordion-body text-muted">{{ reponse }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

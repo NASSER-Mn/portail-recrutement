@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load recrutement_extras %}
+
+{% block title %}Détail candidature{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="card app-card mb-4">
+  <div class="card-body p-4">
+
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+
+      <div>
+        <span class="badge bg-light text-primary mb-2">CANDIDATURE</span>
+        <h2 class="fw-bold mb-1">{{ candidature.offre.titre }}</h2>
+        <p class="text-muted mb-0">
+          Candidat :
+          {{ candidature.candidat.user.get_full_name|default:candidature.candidat.user.username }}
+        </p>
+      </div>
+
+      <span class="badge status-badge {{ candidature.statut|status_badge_class }} fs-6">
+        {{ candidature.get_statut_display }}
+      </span>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="row g-4">
+
+  <!-- LEFT SIDE -->
+  <div class="col-lg-8">
+
+    <!-- PROGRESSION -->
+    <div class="card app-card mb-4">
+      <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-3">
+          <i class="bi bi-graph-up me-2"></i>Avancement du dossier
+        </h5>
+
+        {% include 'recrutement/partials/status_timeline.html' %}
+
+      </div>
+    </div>
+
+    <!-- MOTIVATION + DOCUMENTS -->
+    <div class="card app-card mb-4">
+      <div class="card-body p-4">
+
+        <h5 class="fw-bold">Message de motivation</h5>
+        <p>{{ candidature.message_motivation|default:'Aucun message.'|linebreaks }}</p>
+
+        <hr>
+
+        <h5 class="fw-bold">Documents</h5>
+
+        {% for d in candidature.documents.all %}
+          <a class="btn btn-outline-secondary btn-sm me-2 mb-2"
+             href="{{ d.fichier.url }}" target="_blank">
+            <i class="bi bi-paperclip"></i>
+            {{ d.get_type_document_display }}
+          </a>
+        {% empty %}
+          <p class="text-muted">Aucun document.</p>
+        {% endfor %}
+
+      </div>
+    </div>
+
+    <!-- HISTORIQUE -->
+    <div class="card app-card">
+      <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-3">
+          <i class="bi bi-clock-history me-2"></i>Historique du statut
+        </h5>
+
+        <div class="timeline">
+
+          {% for h in candidature.historiques.all %}
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+
+              <div>
+                <strong>{{ h.nouveau_statut }}</strong><br>
+
+                <span class="text-muted small">
+                  {{ h.date_changement|date:'d/m/Y H:i' }}
+                </span>
+
+                <p class="mb-0 text-muted">
+                  {{ h.commentaire|default:'Aucun commentaire.' }}
+                </p>
+              </div>
+
+            </div>
+          {% empty %}
+            <p class="text-muted">Aucun historique.</p>
+          {% endfor %}
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="col-lg-4">
+
+    <!-- RECRUTEUR ACTIONS -->
+    {% if statut_form or entretien_form or evaluation_form %}
+    <div class="card app-card mb-4">
+      <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-3">Actions recruteur</h5>
+
+        {% if statut_form %}
+          <form method="post" class="mb-3">
+            {% csrf_token %}
+            {{ statut_form.as_p }}
+            <button name="changer_statut" class="btn btn-primary w-100">
+              Mettre à jour le statut
+            </button>
+          </form>
+        {% endif %}
+
+        {% if entretien_form %}
+          <form method="post" class="mb-3">
+            {% csrf_token %}
+            {{ entretien_form.as_p }}
+            <button name="planifier_entretien" class="btn btn-success w-100">
+              Planifier entretien
+            </button>
+          </form>
+        {% endif %}
+
+        {% if evaluation_form %}
+          <form method="post">
+            {% csrf_token %}
+            {{ evaluation_form.as_p }}
+            <button name="ajouter_evaluation" class="btn btn-dark w-100">
+              Ajouter évaluation
+            </button>
+          </form>
+        {% endif %}
+
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+{% endblock %}

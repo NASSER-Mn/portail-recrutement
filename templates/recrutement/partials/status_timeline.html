@@ -1,0 +1,17 @@
+{% load recrutement_extras %}
+<div class="status-progress-card">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <span class="fw-semibold">Avancement du dossier</span>
+    <span class="badge status-badge {{ candidature.statut|status_badge_class }}">{{ candidature.get_statut_display }}</span>
+  </div>
+  <div class="progress slim-progress mb-3">
+    <div class="progress-bar" role="progressbar" style="width: {{ candidature.statut|status_progress }}%;"></div>
+  </div>
+  <div class="status-steps">
+    <span class="active">Reçue</span>
+    <span class="{% if candidature.statut != 'RECUE' %}active{% endif %}">Analyse</span>
+    <span class="{% if candidature.statut == 'PRESELECTIONNEE' or candidature.statut == 'ENTRETIEN_PLANIFIE' or candidature.statut == 'ENTRETIEN_REALISE' or candidature.statut == 'RETENUE' %}active{% endif %}">Présélection</span>
+    <span class="{% if candidature.statut == 'ENTRETIEN_PLANIFIE' or candidature.statut == 'ENTRETIEN_REALISE' or candidature.statut == 'RETENUE' %}active{% endif %}">Entretien</span>
+    <span class="{% if candidature.statut == 'RETENUE' or candidature.statut == 'REJETEE' %}active{% endif %}">Décision</span>
+  </div>
+</div>

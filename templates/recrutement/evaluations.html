@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Évaluations - Hire Link{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">
+        <i class="bi bi-star me-2"></i>
+        Gestion des évaluations
+      </h2>
+
+      <p class="text-muted mb-0">
+        Consultez les évaluations des candidats.
+      </p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+
+          <thead>
+            <tr>
+              <th>Candidat</th>
+              <th>Offre</th>
+              <th>Recruteur</th>
+              <th>Note</th>
+              <th>Commentaire</th>
+              <th>Date</th>
+              <th>Détail</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for evaluation in evaluations %}
+              <tr>
+                <td>
+                  {{ evaluation.candidature.candidat.user.get_full_name|default:evaluation.candidature.candidat.user.username }}
+                </td>
+
+                <td>
+                  {{ evaluation.candidature.offre.titre }}
+                </td>
+
+                <td>
+                  {{ evaluation.recruteur.user.get_full_name|default:evaluation.recruteur.user.username }}
+                </td>
+
+                <td>
+                  {% if evaluation.note >= 15 %}
+                    <span class="badge bg-success">{{ evaluation.note }}/20</span>
+                  {% elif evaluation.note >= 10 %}
+                    <span class="badge bg-warning text-dark">{{ evaluation.note }}/20</span>
+                  {% else %}
+                    <span class="badge bg-danger">{{ evaluation.note }}/20</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if evaluation.commentaire %}
+                    {{ evaluation.commentaire|truncatechars:80 }}
+                  {% else %}
+                    <span class="text-muted">Aucun commentaire</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {{ evaluation.date_evaluation|date:"d/m/Y H:i" }}
+                </td>
+
+                <td>
+                  <a href="{% url 'candidature_detail' evaluation.candidature.id %}" class="btn btn-sm btn-primary">
+                    <i class="bi bi-eye me-1"></i>
+                    Voir
+                  </a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="7" class="text-center text-muted py-4">
+                  Aucune évaluation trouvée.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

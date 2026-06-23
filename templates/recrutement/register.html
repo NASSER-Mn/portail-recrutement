@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Inscription - Hire Link{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-card-pro auth-card-register">
+    <div class="auth-panel auth-panel-left">
+      <div class="auth-logo mb-4">
+        <span><i class="bi bi-person-plus-fill"></i></span>
+        <strong>Nouveau compte</strong>
+      </div>
+
+      <span class="eyebrow">Inscription</span>
+      <h1>Créez votre espace selon votre rôle.</h1>
+      <p>
+        Le candidat peut postuler et suivre ses dossiers. Le recruteur peut publier les offres, analyser les candidatures et organiser les entretiens.
+      </p>
+
+      <div class="role-preview mt-4">
+        <div>
+          <i class="bi bi-mortarboard"></i>
+          <strong>Candidat</strong>
+          <small>Profil, CV, candidatures, statuts.</small>
+        </div>
+        <div>
+          <i class="bi bi-person-badge"></i>
+          <strong>Recruteur</strong>
+          <small>Offres, tri, évaluations, entretiens.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel auth-panel-right">
+      <div class="auth-form-head">
+        <h2>Créer un compte</h2>
+        <p>Complétez les informations ci-dessous.</p>
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post" class="row g-3" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+          <div class="{% if field.name == 'role' or field.name == 'username' or field.name == 'email' %}col-12{% else %}col-md-6{% endif %}">
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            <div class="input-icon-wrap {% if field.field.widget.input_type == 'select' %}select-wrap{% endif %}">
+              {% if field.name == 'username' %}<i class="bi bi-person"></i>
+              {% elif field.name == 'first_name' %}<i class="bi bi-person-vcard"></i>
+              {% elif field.name == 'last_name' %}<i class="bi bi-person-vcard"></i>
+              {% elif field.name == 'email' %}<i class="bi bi-envelope"></i>
+              {% elif field.name == 'role' %}<i class="bi bi-diagram-3"></i>
+              {% else %}<i class="bi bi-lock"></i>{% endif %}
+              {{ field }}
+            </div>
+            {% if field.help_text %}<div class="form-hint">{{ field.help_text }}</div>{% endif %}
+            {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+
+        <div class="col-12 mt-2">
+          <button class="btn btn-primary btn-lg w-100" type="submit">
+            Créer mon compte <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="auth-bottom-text">
+        Déjà inscrit ? <a href="{% url 'login' %}">Se connecter</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

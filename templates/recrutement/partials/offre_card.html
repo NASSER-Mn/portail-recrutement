@@ -1,0 +1,15 @@
+<div class="card app-card offer-card h-100">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <span class="badge rounded-pill contract-badge">{{ offre.get_type_contrat_display }}</span>
+      <small class="text-muted"><i class="bi bi-geo-alt"></i> {{ offre.localisation }}</small>
+    </div>
+    <h5 class="card-title fw-bold">{{ offre.titre }}</h5>
+    <p class="text-muted small mb-2"><i class="bi bi-building me-1"></i>{{ offre.service }} · Date limite : {{ offre.date_limite|date:'d/m/Y' }}</p>
+    <p class="card-text text-secondary">{{ offre.description|truncatechars:120 }}</p>
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <small class="text-muted"><i class="bi bi-clock me-1"></i>{{ offre.date_creation|date:'d/m/Y' }}</small>
+      <a href="{% url 'offre_detail' offre.pk %}" class="btn btn-sm btn-primary">Détails</a>
+    </div>
+  </div>
+</div>

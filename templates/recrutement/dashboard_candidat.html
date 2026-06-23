@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Candidat{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <span class="eyebrow">Espace candidat</span>
+    <h2 class="fw-bold mb-0">Tableau de bord</h2>
+  </div>
+  <a class="btn btn-primary" href="{% url 'offres' %}">Postuler à une offre</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="stat-card"><i class="bi bi-send-check"></i><span>Mes candidatures</span><strong>{{ candidatures_count }}</strong></div></div>
+  <div class="col-md-4"><div class="stat-card"><i class="bi bi-briefcase"></i><span>Offres disponibles</span><strong>{{ offres_count }}</strong></div></div>
+  <div class="col-md-4"><div class="stat-card"><i class="bi bi-calendar-event"></i><span>Entretiens</span><strong>{{ entretiens_count }}</strong></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card app-card mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5 class="fw-bold mb-0">Mes dernières candidatures</h5>
+          <a href="{% url 'mes_candidatures' %}" class="small fw-semibold">Voir tout</a>
+        </div>
+        {% include 'recrutement/partials/candidatures_table.html' with candidatures=recentes %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card app-card mb-4">
+      <div class="card-body">
+        <h5 class="fw-bold mb-3">Complétude du profil</h5>
+        <div class="d-flex justify-content-between small mb-2">
+          <span>Progression</span>
+          <strong>{{ profil_completion }}%</strong>
+        </div>
+        <div class="progress slim-progress mb-3">
+          <div class="progress-bar" role="progressbar" style="width: {{ profil_completion }}%;"></div>
+        </div>
+        {% if profil_completion < 100 %}
+          <p class="text-muted small">Complétez votre profil pour améliorer la qualité de votre dossier.</p>
+          <a class="btn btn-outline-primary btn-sm" href="{% url 'profil' %}">Compléter mon profil</a>
+        {% else %}
+          <div class="alert alert-success mb-0">Votre profil est complet.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card app-card">
+      <div class="card-body">
+        <h5 class="fw-bold mb-3">Notifications</h5>
+        {% for n in notifications %}
+          <div class="alert alert-light border small">{{ n.message }}</div>
+        {% empty %}
+          <p class="text-muted">Aucune notification.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Mes offres{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold">Mes offres</h2>
+  <a class="btn btn-primary" href="{% url 'offre_create' %}">Ajouter une offre</a>
+</div>
+
+<div class="card app-card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Contrat</th>
+          <th>Statut</th>
+          <th>Candidatures</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in offres %}
+          <tr>
+            <td>{{ o.titre }}</td>
+            <td>{{ o.get_type_contrat_display }}</td>
+            <td>{{ o.get_statut_display }}</td>
+            <td>{{ o.total_candidatures }}</td>
+            <td class="text-end">
+              <a href="{% url 'offre_delete' o.pk %}" class="btn btn-danger btn-sm">Supprimer</a>
+              <a href="{% url 'offre_update' o.pk %}" class="btn btn-sm btn-outline-primary">Modifier</a>
+              {% if o.statut != 'ARCHIVEE' %}
+                <form method="post" action="{% url 'offre_archiver' o.pk %}" class="d-inline">
+                  {% csrf_token %}
+                  <button class="btn btn-sm btn-outline-secondary" onclick="return confirm('Archiver cette offre ?')">Archiver</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-center text-muted py-4">Aucune offre.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

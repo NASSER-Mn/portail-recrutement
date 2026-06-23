@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Mes candidatures{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <span class="eyebrow">Espace candidat</span>
+    <h2 class="fw-bold mb-0">Mes candidatures</h2>
+  </div>
+  <a href="{% url 'offres' %}" class="btn btn-primary">Voir les offres</a>
+</div>
+<div class="card app-card"><div class="card-body">{% include 'recrutement/partials/candidatures_table.html' %}</div></div>
+{% endblock %}

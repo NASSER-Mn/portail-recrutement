@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Portail de recrutement et de suivi des candidatures - Django
 
 Version professionnelle pour PFA : authentification, rôles, offres, candidatures, upload CV, suivi des statuts, entretiens, évaluations, notifications et dashboards.
@@ -46,3 +47,6 @@ Ouvrir : http://127.0.0.1:8000/
 - Configuration SMTP par variables d'environnement.
 
 Voir `CONFIGURATION_EMAIL_REEL.md` pour configurer l'envoi réel des emails.
+=======
+# portail-recrutement
+>>>>>>> caaa2a7db289675b46a0643c4ae7e92efba8b161
